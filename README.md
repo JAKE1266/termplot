@@ -1,0 +1,119 @@
+# termplot
+
+> 零依赖的终端数据图表:管道丢进来,折线/柱状/散点立刻画出来。
+> 渲染核心是纯函数(数据 → 字符矩阵),排版来自同系列微库 cjktable。
+
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Dependencies](https://img.shields.io/badge/dependencies-cjktable%20%28self--built%29-blue)
+![Tests](https://img.shields.io/badge/tests-28%20passing-success)
+
+## ✨ 特性
+
+- 📈 **折线图**:y 轴刻度 + 数据点 ● + 相邻列区间竖线;数据点超过画布列数时
+  自动「列折叠」(每列取该桶内最小/最大值),形状不失真
+- 📊 **柱状图**:横向条形,标签 CJK 对齐
+- ⛺ **散点图**:纯点不连接
+- 🚰 **管道友好**:`some_command | termplot`;也支持从文件读取
+- 🍜 **格式自适应**:`标签 值` / `标签,值` / 纯数字行逐行混用;表头自动判断
+- 🖥 **中文友好**:x 轴首尾标签与柱状图对齐来自 cjktable
+- 🧪 **28 个单元测试**;GitHub Actions 三系统 × 三 Python 版本 CI
+
+## 📦 安装
+
+```bash
+git clone https://github.com/JAKE1266/termplot.git
+cd termplot
+python -m termplot --help       # 克隆即用
+
+pip install .                   # 或安装为命令(获得 termplot 命令)
+```
+
+## 🚀 快速上手
+
+```bash
+printf '周一 10\n周二 25\n周三 18' | termplot
+termplot data.csv --type bar --width 80
+some_command | termplot --type scatter --height 20 --json
+```
+
+### 效果预览
+
+```
+30  ┤●             │
+    ┤              │
+24.29  ┤              │
+    ┤              │            ●            │
+    ┤              │            │            │             ●
+15.71  ┤              ●            │            │             │
+    ┤                                        │             │
+10  ┼                                        ●             │
+  ───────────────────────────────────────────────────────
+  周一                       周五
+
+$ termplot --type bar (a 10 / b 5 / c 8)
+a                ████████████████████████████████ 10
+b                ████████████████ 5
+c                ██████████████████████████ 8
+```
+
+## 🧰 参数一览
+
+```
+termplot [文件] [选项]          文件缺省时读标准输入
+  -t, --type     line / bar / scatter(默认 line)
+  --width N      画布宽度(默认 60)
+  --height N     画布高度(默认 15;line/scatter 有效)
+  -d 分隔符      字段分隔符(缺省:逗号或空白自适应)
+  --header/--no-header  首行表头(缺省自动判断)
+  --json         JSON 输出(含渲染好的图表字符串)
+```
+
+## ❓ 常见问题
+
+**Q: 数据点比画布列数还多怎么办?**
+自动「列折叠」:每列取该桶内最小值与最大值,既压缩显示又保留真实波动区间。
+
+**Q: 值全相等怎么画?**
+画在画布正中一行的两个 ●(不除零、不越界)。
+
+**Q: 折线是真正的斜线吗?**
+不是——字符终端的折线由「相邻列取值行之间的竖线段」近似,配合密集数据点
+视觉效果接近折线。想要真正斜线可以用 Braille 点阵(会牺牲部分终端兼容性)。
+
+**Q: 想发布到 PyPI?**
+`termplot` 是占位名,发布前请在 `pyproject.toml` 换一个未被占用的名字。
+
+## 📁 项目结构
+
+```
+termplot/
+├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13(管道冒烟)
+├── src/termplot/
+│   ├── core/
+│   │   ├── data.py            # 文本/CSV → (标签, 数值) 序列
+│   │   └── render.py          # 纯函数渲染:数据 → 字符矩阵(排版来自 cjktable)
+│   └── cli.py                 # 命令行入口
+├── tests/                     # 28 个单元测试
+└── pyproject.toml
+```
+
+## 🧪 开发与测试
+
+```bash
+PYTHONPATH="src;../cjktable/src" python -m unittest discover -s tests -v
+```
+
+## 🗺 路线图
+
+- [ ] Braille 点阵折线(更精细)
+- [ ] 多序列叠加
+- [ ] 从 csvq 直接管道联动
+
+## 📄 许可证
+
+[MIT](LICENSE) —— 可自由使用、修改与分发。
+
+---
+
+*同系列项目:[PyToolBox](https://github.com/JAKE1266/py-toolbox) · [CashBook](https://github.com/JAKE1266/cashbook) · [gitdash](https://github.com/JAKE1266/gitdash) · [DevBox](https://github.com/JAKE1266/devbox) · [csvq](https://github.com/JAKE1266/csvq) · [cjktable](https://github.com/JAKE1266/cjktable) · [duviz](https://github.com/JAKE1266/duviz) · [httpoke](https://github.com/JAKE1266/httpoke) · [mdown](https://github.com/JAKE1266/mdown) · [msite](https://github.com/JAKE1266/msite) · [crony](https://github.com/JAKE1266/crony) · [pomo](https://github.com/JAKE1266/pomo)*

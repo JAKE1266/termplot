@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "termplot"
+version = "1.0.0"
+description = "termplot —— 零依赖的终端数据图表:折线 / 柱状 / 散点,从管道或 CSV 读取(渲染复用 cjktable)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    # 自研终端排版微库(CJK 对齐),与项目集共同维护
+    "cjktable @ git+https://github.com/JAKE1266/cjktable.git",
+]
+license = { text = "MIT" }
+authors = [{ name = "JAKE1266" }]
+keywords = ["terminal", "chart", "plot", "cli", "visualization", "sparkline"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/JAKE1266/termplot"
+Issues = "https://github.com/JAKE1266/termplot/issues"
+
+[project.scripts]
+termplot = "termplot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
