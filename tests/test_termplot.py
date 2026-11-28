@@ -3,6 +3,8 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -93,7 +95,7 @@ class LineChartTest(unittest.TestCase):
 
 class BarChartTest(unittest.TestCase):
     def test_scaling_and_alignment(self):
-        from cjktable import width
+        from termplot._vendor.cjktable import width
         out = bar_chart(["销量", "another"], [10, 5])
         lines = [l for l in out.splitlines()]
         self.assertGreater(lines[0].count("█"), lines[1].count("█"))
@@ -182,6 +184,21 @@ class CliTest(unittest.TestCase):
         code, _, err = self.run_cli("--width", "3", stdin="a 1")
         self.assertEqual(code, 1)
         self.assertIn("至少", err)
+
+
+class LegacyEncodingCliTest(unittest.TestCase):
+    def test_utf8_output_under_legacy_encoding(self):
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
+        result = subprocess.run(
+            [sys.executable, "-m", "termplot"],
+            input="周一 10\n周二 25\n周三 18".encode("utf-8"),
+            capture_output=True,
+            env=env,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
+        output = result.stdout.decode("utf-8")
+        self.assertIn("周一", output)
+        self.assertIn("●", output)
 
 
 if __name__ == "__main__":

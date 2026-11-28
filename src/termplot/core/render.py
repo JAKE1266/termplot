@@ -7,7 +7,7 @@
 
 from __future__ import annotations
 
-from cjktable import pad, truncate
+from termplot._vendor.cjktable import pad, truncate
 
 _BAR_WIDTH = 32
 _AXIS_GAP = 2

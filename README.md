@@ -5,8 +5,8 @@
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Dependencies](https://img.shields.io/badge/dependencies-cjktable%20%28self--built%29-blue)
-![Tests](https://img.shields.io/badge/tests-28%20passing-success)
+![Dependencies](https://img.shields.io/badge/dependencies-0-blue)
+![Tests](https://img.shields.io/badge/tests-29%20passing-success)
 
 ## ✨ 特性
 
@@ -17,16 +17,21 @@
 - 🚰 **管道友好**:`some_command | termplot`;也支持从文件读取
 - 🍜 **格式自适应**:`标签 值` / `标签,值` / 纯数字行逐行混用;表头自动判断
 - 🖥 **中文友好**:x 轴首尾标签与柱状图对齐来自 cjktable
-- 🧪 **28 个单元测试**;GitHub Actions 三系统 × 三 Python 版本 CI
+- 🧪 **29 个单元测试**;GitHub Actions 三系统 × Python 3.9/3.10/3.12/3.13,真实 wheel 安装后 CI
 
 ## 📦 安装
 
 ```bash
+python -m pip install "https://github.com/JAKE1266/termplot/releases/download/v1.0.1/termplot-1.0.1-py3-none-any.whl"
+termplot --help
+```
+
+从源码开发:
+
+```bash
 git clone https://github.com/JAKE1266/termplot.git
 cd termplot
-python -m termplot --help       # 克隆即用
-
-pip install .                   # 或安装为命令(获得 termplot 命令)
+python -m pip install -e .
 ```
 
 ## 🚀 快速上手
@@ -81,27 +86,29 @@ termplot [文件] [选项]          文件缺省时读标准输入
 不是——字符终端的折线由「相邻列取值行之间的竖线段」近似,配合密集数据点
 视觉效果接近折线。想要真正斜线可以用 Braille 点阵(会牺牲部分终端兼容性)。
 
-**Q: 想发布到 PyPI?**
-`termplot` 是占位名,发布前请在 `pyproject.toml` 换一个未被占用的名字。
+**Q: 如何安装?**
+当前尚未发布到 PyPI,请使用上方 GitHub Release 的 wheel;运行时依赖为 0。
 
 ## 📁 项目结构
 
 ```
 termplot/
-├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13(管道冒烟)
+├── .github/workflows/ci.yml   # CI:真实 wheel,三系统 × Python 3.9/3.10/3.12/3.13
 ├── src/termplot/
+│   ├── _vendor/cjktable/      # 私有内嵌的 CJK 排版实现
 │   ├── core/
 │   │   ├── data.py            # 文本/CSV → (标签, 数值) 序列
 │   │   └── render.py          # 纯函数渲染:数据 → 字符矩阵(排版来自 cjktable)
 │   └── cli.py                 # 命令行入口
-├── tests/                     # 28 个单元测试
+├── tests/                     # 29 个单元测试与已安装包冒烟
 └── pyproject.toml
 ```
 
 ## 🧪 开发与测试
 
 ```bash
-PYTHONPATH="src;../cjktable/src" python -m unittest discover -s tests -v
+python -m pip install -e .
+python -m unittest discover -s tests -v
 ```
 
 ## 🗺 路线图
@@ -116,4 +123,4 @@ PYTHONPATH="src;../cjktable/src" python -m unittest discover -s tests -v
 
 ---
 
-*同系列项目:[PyToolBox](https://github.com/JAKE1266/py-toolbox) 多功能工具箱 · [CashBook](https://github.com/JAKE1266/cashbook) 命令行记账本 · [gitdash](https://github.com/JAKE1266/gitdash) Git 终端仪表盘 · [DevBox](https://github.com/JAKE1266/devbox) 前端开发工具箱 · [csvq](https://github.com/JAKE1266/csvq) SQL 查 CSV · [cjktable](https://github.com/JAKE1266/cjktable) CJK 排版微库 · [duviz](https://github.com/JAKE1266/duviz) 磁盘占用可视化 · [httpoke](https://github.com/JAKE1266/httpoke) HTTP 调试工具 · [mdown](https://github.com/JAKE1266/mdown) Markdown→HTML · [msite](https://github.com/JAKE1266/msite) 静态文档站 · [crony](https://github.com/JAKE1266/crony) cron 表达式解析 · [pomo](https://github.com/JAKE1266/pomo) 番茄钟 · [filewatch](https://github.com/JAKE1266/filewatch) 目录变更监控 · [packpeek](https://github.com/JAKE1266/packpeek) 压缩包检查与安全解压 · [statline](https://github.com/JAKE1266/statline) 统计摘要 · [difftool](https://github.com/JAKE1266/difftool) 文本差异 · [wordfreq](https://github.com/JAKE1266/wordfreq) 词频统计*
+*同系列项目:[PyToolBox](https://github.com/JAKE1266/py-toolbox) 多功能工具箱 · [CashBook](https://github.com/JAKE1266/cashbook) 命令行记账本 · [gitdash](https://github.com/JAKE1266/gitdash) Git 终端仪表盘 · [DevBox](https://github.com/JAKE1266/devbox) 前端开发工具箱 · [csvq](https://github.com/JAKE1266/csvq) SQL 查 CSV · [cjktable](https://github.com/JAKE1266/cjktable) CJK 排版微库 · [duviz](https://github.com/JAKE1266/duviz) 磁盘占用可视化 · [httpoke](https://github.com/JAKE1266/httpoke) HTTP 调试工具 · [mdown](https://github.com/JAKE1266/mdown) Markdown→HTML · [msite](https://github.com/JAKE1266/msite) 静态文档站 · [crony](https://github.com/JAKE1266/crony) cron 表达式解析 · [pomo](https://github.com/JAKE1266/pomo) 番茄钟 · [filewatch](https://github.com/JAKE1266/filewatch) 目录变更监控 · [packpeek](https://github.com/JAKE1266/packpeek) 压缩包检查与安全解压 · [statline](https://github.com/JAKE1266/statline) 统计摘要 · [difftool](https://github.com/JAKE1266/difftool) 文本差异 · [wordfreq](https://github.com/JAKE1266/wordfreq) 词频统计 · [hexview](https://github.com/JAKE1266/hexview) 十六进制查看器 · [quicktodo](https://github.com/JAKE1266/quicktodo) 待办清单 · [envcheck](https://github.com/JAKE1266/envcheck) .env 校验 · [ipcalc](https://github.com/JAKE1266/ipcalc) 子网计算器*

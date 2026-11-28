@@ -4,14 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "termplot"
-version = "1.0.0"
-description = "termplot —— 零依赖的终端数据图表:折线 / 柱状 / 散点,从管道或 CSV 读取(渲染复用 cjktable)"
+version = "1.0.1"
+description = "termplot —— 零运行时依赖的终端数据图表:折线 / 柱状 / 散点,从管道或 CSV 读取"
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = [
-    # 自研终端排版微库(CJK 对齐),与项目集共同维护
-    "cjktable @ git+https://github.com/JAKE1266/cjktable.git",
-]
+dependencies = []
 license = { text = "MIT" }
 authors = [{ name = "JAKE1266" }]
 keywords = ["terminal", "chart", "plot", "cli", "visualization", "sparkline"]

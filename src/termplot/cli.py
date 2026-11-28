@@ -20,6 +20,13 @@ from .core.render import bar_chart, line_chart, scatter_chart
 _TYPES = {"line": line_chart, "bar": bar_chart, "scatter": scatter_chart}
 
 
+def _configure_standard_streams() -> None:
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def cmd_plot(args) -> int:
     try:
         if args.file:
@@ -57,7 +64,7 @@ def cmd_plot(args) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="termplot",
-        description="termplot —— 零依赖的终端数据图表:折线 / 柱状 / 散点"
+        description="termplot —— 零运行时依赖的终端数据图表:折线 / 柱状 / 散点"
                     "(数据从文件或管道读取)",
     )
     parser.add_argument("--version", action="version", version=f"termplot {__version__}")
@@ -79,6 +86,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
+    _configure_standard_streams()
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.width < 8 or args.height < 2:
